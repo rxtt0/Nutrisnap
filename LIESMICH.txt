@@ -1,0 +1,89 @@
+NutriSnap – Web-App für das Handy
+=================================
+
+Essen fotografieren (oder ein Bild/Screenshot wählen), optional einen Rahmen
+um das Essen ziehen, die KI schätzt die Nährwerte, du speicherst die gegessene
+Menge. Oben siehst du jederzeit die Summe des Tages. Um Mitternacht beginnt die
+Tagesbilanz wieder bei null, vergangene Tage bleiben ein Jahr lang einsehbar.
+
+
+1. APP INS INTERNET STELLEN (einmalig, kostenlos über GitHub Pages)
+-------------------------------------------------------------------
+Eine Web-App muss über eine https-Adresse erreichbar sein, damit sie sich auf
+dem Handy installieren lässt.
+
+ 1. Auf github.com ein kostenloses Konto anlegen und einloggen.
+ 2. Oben rechts "+" > "New repository".
+    Name z. B. "nutrisnap", Sichtbarkeit "Public" > "Create repository".
+ 3. Auf der neuen Seite den Link "uploading an existing file" anklicken
+    (oder "Add file" > "Upload files").
+ 4. ALLE Dateien aus diesem ZIP (nicht den Ordner) in das Fenster ziehen
+    > unten "Commit changes".
+ 5. Im Repository "Settings" > links "Pages".
+    Unter "Build and deployment": Source = "Deploy from a branch",
+    Branch = "main", Ordner = "/ (root)" > "Save".
+ 6. Nach 1–2 Minuten steht oben auf dieser Seite deine Adresse, z. B.
+       https://DEIN-NAME.github.io/nutrisnap/
+
+Hinweis: Im Repository liegt nur der App-Code – dein API-Schlüssel und deine
+Einträge werden NIE hochgeladen, sie bleiben auf deinem Handy.
+Jeder andere Webspace mit https funktioniert genauso.
+
+
+2. AUF DEM ANDROID-HANDY INSTALLIEREN
+-------------------------------------
+ 1. Die Adresse aus Schritt 1.6 in Chrome öffnen.
+ 2. Oben in der App auf "App installieren" tippen – oder im Chrome-Menü (⋮)
+    "App installieren" bzw. "Zum Startbildschirm hinzufügen" wählen.
+ 3. NutriSnap erscheint wie jede andere App auf dem Startbildschirm.
+
+
+3. EINRICHTEN
+-------------
+ 1. In der App oben rechts auf das Regler-Symbol tippen (Einstellungen).
+ 2. Anbieter "Eigene API (OpenAI-kompatibel)" wählen und eintragen:
+      - API-Adresse (z. B. https://dein-server.de/v1)
+      - API-Schlüssel
+      - Modell: "Liste laden" antippen und ein Modell mit Bilderkennung wählen
+ 3. "Verbindung testen" – die App schickt ein rotes Testbild. Kommt
+    "Verbindung und Bilderkennung funktionieren", ist alles richtig.
+ 4. "Speichern".
+ Darunter lassen sich die Tagesziele anpassen.
+
+
+4. BENUTZEN
+-----------
+ - "Foto aufnehmen" öffnet die Kamera, "Bild" die Galerie (auch Screenshots).
+ - Optional mit dem Finger einen Rahmen um das Essen ziehen > "Analysieren".
+ - Auswählen, wie viel du gegessen hast (¼ bis 2 Portionen) > "Speichern".
+ - Einen Eintrag antippen: Menge nachträglich ändern oder löschen.
+ - "+ Ohne Foto eintragen": Werte von Hand eingeben (z. B. von der Verpackung).
+ - Nach der Installation kannst du Fotos auch direkt aus der Galerie über
+   "Teilen" > NutriSnap schicken.
+
+
+5. WENN ETWAS NICHT KLAPPT
+--------------------------
+ "Keine Verbindung zu …"
+    Häufigster Grund: Die API erlaubt keine Zugriffe aus dem Browser (CORS).
+    LiteLLM erlaubt das normalerweise. Falls nicht, muss der Betreiber der API
+    die Adresse deiner App (z. B. https://dein-name.github.io) freigeben.
+    Außerdem muss die API-Adresse mit https:// beginnen – http:// wird von
+    Browsern blockiert.
+ Fehler 401 / 403 / 404 / 405
+    Die App zeigt unter der Meldung einen passenden Tipp an
+    (Schlüssel falsch / Modell gesperrt / Adresse ohne /v1 …).
+ "Antwort der KI" statt Nährwerttabelle
+    Das Modell kann wahrscheinlich keine Bilder verarbeiten – anderes Modell wählen.
+ Leere Antwort, Grund "length"
+    Das Modell "denkt" zu lange – ein Modell ohne Reasoning wählen.
+
+
+6. DATEN UND UPDATES
+--------------------
+ - Alle Einträge liegen nur auf dem Handy, im Speicher dieser App.
+   In den Einstellungen unter "Daten": CSV-Export (für Excel) und Backup.
+   Ein Backup lässt sich auf einem neuen Handy über "Backup laden" einspielen.
+ - Update: neue Dateien einfach im GitHub-Repository hochladen (überschreiben).
+   Die App holt sich die neue Version beim nächsten Start.
+ - Die Werte sind KI-Schätzungen aus einem Foto und können deutlich abweichen.
